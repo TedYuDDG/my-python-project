@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+  </head>
+  <body>
+    <h2>Search Product</h2>
+
+    <form method="GET" action="/products">
+      <input type="text" name="keyword" placeholder="Search name..." />
+      <button type="submit">Search</button>
+    </form>
+
+    <hr />
+    <h2>Add Product</h2>
+
+    <form method="POST" action="/add_product">
+      <input type="text" name="name" placeholder="Product Name" required />
+      <input
+        type="number"
+        step="0.01"
+        name="price"
+        placeholder="Price"
+        required
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <hr />
+    <h1>Product Catalogue</h1>
+
+    {% for product in products %}
+    <div style="border: 10px solid #ccc; margin: 10px; padding: 10px">
+      <p><strong>ID:</strong> {{ product[0] }}</p>
+      <p><strong>Name:</strong> {{ product[1] }}</p>
+      <p><strong>Price:</strong> ${{ product[2] }}</p>
+      <!-- 👇 删除按钮 -->
+      <form method="POST" action="/delete_product/{{ product[0] }}">
+        <button type="submit">Delete</button>
+      </form>
+      <!-- 👇 修改按钮 -->
+      <a href="/edit_product/{{ product[0] }}">
+        <button>Edit</button>
+      </a>
+    </div>
+    {% endfor %}
+  </body>
+</html>
